@@ -1,126 +1,103 @@
 # PixelSync Studio — Official Website
 
-> We design & build digital products.
-> Digital design & development studio — Web Design · Web Apps · UI/UX · Full-Stack Development
-> Kerala, India · [@pixelsyncweb](https://www.instagram.com/pixelsyncweb/)
+PixelSync Studio's official marketing website: a premium, dark-first single-page site for a digital design and development studio based in Kerala, India.
 
-Premium dark-first company website for PixelSync Studio, built with thoughtful
-design and modern technology. Dark is the default brand experience; a faithful
-light theme ships with a theme switcher.
+Live site: https://pixelsyncstudio.vercel.app  
+Instagram: https://www.instagram.com/pixelsyncweb/
 
-## Stack
+## Overview
 
-- **React 19** + **TypeScript** (strict)
-- **Vite 8** with `@tailwindcss/vite`
-- **Tailwind CSS v4** (CSS-first configuration, brand tokens as CSS variables)
-- **Framer Motion** for purposeful animation (respects `prefers-reduced-motion`)
-- **lucide-react** for iconography (brand glyphs live in `src/components/icons.tsx`)
+PixelSync Studio is a digital design and development studio website built to present services, process, studio positioning, FAQs, and a project inquiry flow in one polished brand experience. The site is implemented as a React + TypeScript single-page application with a dark-default visual system, a matching light theme toggle, and motion that respects reduced-motion preferences.
 
-## Getting started
+## Problem
+
+A new studio needed a credible web presence that clearly explained what PixelSync offers (web design, web apps, UI/UX, full-stack development), built trust without fake client work, and gave visitors a simple way to start a project inquiry.
+
+## Solution
+
+The project delivers a branded, responsive one-page website with structured sections (Hero, Services, About, Process, Portfolio, Why PixelSync, FAQ, Contact, Footer), reusable UI components, and a contact form that works without a backend by default. The design uses a token-based theme system so dark and light modes share the same brand language.
+
+## Key Features
+
+- **Branded hero and studio positioning:** clear value proposition, location/context, and primary calls to action.
+- **Services showcase:** four service areas (Web Design, Web Apps, UI/UX Design, Full-Stack Development) with capability lists.
+- **Process and trust sections:** About, Process, Why PixelSync, and FAQ sections that explain how the studio works.
+- **Portfolio-ready Work section:** renders from a typed data file (`src/data/projects.ts`); intentionally empty at launch so no fictional client work is shown. Adding a real project object displays it automatically.
+- **Project inquiry form:** validates input and opens the visitor's email app with a pre-filled message to `pixelsyncweb@gmail.com` by default (no fake submission).
+- **Optional silent form delivery:** if `VITE_FORM_ENDPOINT` is configured, the form POSTs JSON to a real endpoint (Formspree/Web3Forms/custom). On endpoint failure it falls back to the mailto flow.
+- **Dark/light theme:** dark is the default brand experience; light theme uses matching brand tokens and a theme toggle persisted in local storage.
+- **Accessibility and motion care:** semantic sections, skip-to-content link, labeled form fields, keyboard-friendly navigation/mobile menu, visible focus styles, and `prefers-reduced-motion` support.
+
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript (strict), Vite 8
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), CSS variables/design tokens
+- **Animation:** Framer Motion
+- **Icons:** lucide-react (plus custom brand icon components)
+- **Tooling:** oxlint, TypeScript build checks (`tsc -b`)
+- **Deployment target:** Static frontend build (`dist/`) suitable for Vercel/static hosting
+
+## Architecture / Flow
+
+This is a frontend-only static SPA (no application backend or database).
+
+1. **Browser loads the Vite/React app** (`index.html` + `src/main.tsx`).
+2. **`App.tsx` composes the page** as a single-page layout: Navbar, Hero, Services, About, Process, Portfolio, Why PixelSync, FAQ, Contact, Footer.
+3. **UI components render content** from typed local data/config (`src/data/services.ts`, `src/data/faqs.ts`, `src/data/projects.ts`, nav data).
+4. **Theme state** is handled by a shared `useTheme` hook (dark default, persisted to `localStorage`) and applied through CSS tokens.
+5. **Contact form** validates user input on the client.
+6. **Delivery path:** if `VITE_FORM_ENDPOINT` is set, the form POSTs JSON to the configured endpoint; otherwise it builds a `mailto:` link to `pixelsyncweb@gmail.com` with the typed details pre-filled.
+
+## Database / Backend
+
+- **Database:** None (content is static/typed in source).
+- **Backend/API:** None required for the default site behavior. Optional external form endpoint can be configured for silent inquiry delivery.
+
+## Auth / Permissions
+
+- No authentication or user accounts.
+- Public marketing website; contact form is open to visitors.
+
+## Challenges & Decisions
+
+- **No fake portfolio content:** the Work section is data-driven but intentionally empty until real projects exist, avoiding fictional case studies.
+- **Reliable contact without a backend:** default mailto handoff guarantees the form never fakes delivery; optional endpoint mode adds silent delivery without breaking the fallback.
+- **Theme consistency:** dark/light modes required shared token mapping and logo/asset variants so the brand stays consistent across themes.
+- **Polish with accessibility:** animations and visual effects were added while keeping keyboard access, semantic structure, and reduced-motion behavior.
+
+## Outcome
+
+- A production-ready PixelSync Studio website with branded sections, responsive layout, theme switching, and a working inquiry flow.
+- A maintainable structure where services/FAQs/projects can be updated through typed data files.
+
+## Setup
 
 ```bash
 npm install
-npm run dev        # start the dev server
-npm run build      # type-check (tsc -b) and produce dist/
-npm run preview    # preview the production build
-npm run lint       # oxlint
+npm run dev
 ```
 
-## Contact form
+## Scripts
 
-The inquiry form never fakes delivery. With no configuration it opens the
-visitor's email app with everything they typed pre-filled and addressed to
-**pixelsyncweb@gmail.com** — they review and press send. Nothing is sent from
-the site itself.
+```bash
+npm run dev      # start Vite dev server
+npm run build    # type-check and build production assets
+npm run preview  # preview production build
+npm run lint     # run oxlint
+```
 
-Prefer silent inbox delivery? Set `VITE_FORM_ENDPOINT` (see `.env.example`) to a
-real endpoint — Formspree, Web3Forms (include `access_key` in the POST body), or
-your own serverless function — and the form POSTs JSON there instead. If the
-endpoint ever fails, the form falls back to the visitor's email app rather than
-a dead end. States included: validation, loading, success, error, mailto handoff.
+## Contact Form Configuration (Optional)
 
-To wire up silent delivery (optional):
+Default: opens the visitor's email app with a pre-filled inquiry to `pixelsyncweb@gmail.com`.
+
+For silent delivery:
 
 ```bash
 cp .env.example .env
-# edit .env — set VITE_FORM_ENDPOINT to your provider's endpoint
+# set VITE_FORM_ENDPOINT to your Formspree/Web3Forms/custom endpoint
 ```
 
-## Adding real portfolio projects
+## Notes
 
-The Work section renders from `src/data/projects.ts`, which is intentionally
-empty at launch (no fictional client work). Add a real project to the array and
-it appears automatically — the reusable `ProjectCard` supports title, category,
-year, thumbnail, description, technologies, live URL, and repo URL.
-
-```ts
-export const projects: Project[] = [
-  {
-    id: 'project-slug',
-    title: 'Project Title',
-    category: 'Web Design',
-    year: '2026',
-    thumbnail: '/projects/project-slug/thumb.webp',
-    description: 'One or two sentences.',
-    challenge: 'The problem.',        // used in a future detail view
-    solution: 'What we built.',       // used in a future detail view
-    technologies: ['React', 'TypeScript'],
-    liveUrl: 'https://…',
-    repoUrl: 'https://github.com/…',
-    featured: true,
-  },
-]
-```
-
-## Placeholder domain
-
-No production domain exists yet. `index.html` (canonical, Open Graph),
-`public/robots.txt` and `public/sitemap.xml` reference
-`https://www.pixelsyncstudio.example/` with `TODO` comments — replace every
-occurrence when the domain is live. `public/og-image.png` is brand-rendered and
-ready to ship as-is.
-
-## Logo
-
-The supplied official logo lives at `public/logo.png` (transparent RGBA, full
-symbol + PIXELSYNC wordmark lockup). Derived, site-ready assets — generated
-from it, never redrawn or recolored:
-
-- `public/logo-mark.png` — the PS monogram, trimmed + squared (navbar, hero, favicon source)
-- `public/logo-lockup.png` — trimmed full lockup (footer brand block)
-- `public/logo-mark-light.png` / `logo-lockup-light.png` — light-theme variants:
-  white shapes remapped to ink `#14171A`, emerald remapped to `#00875A` (the
-  light-theme brand accent), alpha preserved. A recolor onto the established
-  light-theme palette roles — the artwork is never redrawn.
-- `public/favicon.png` — official mark on its native dark rounded tile
-
-Each theme renders the artwork on a tile in its own color: dark — near-black
-tile with the official white + `#00E5A0` artwork; light — white tile with the
-light-variant ink + `#00875A` artwork (see `src/components/Logo.tsx` and the
-footer brand block). The theme store is a shared external store
-(`src/hooks/useTheme.ts`) so every themed component re-renders together on
-toggle. Re-derive the assets from `public/logo.png` if the logo changes
-(`logo.jpg` is the original supplied file, kept for reference).
-
-## Structure
-
-```
-src/
-  components/   Navbar, MobileMenu, ThemeToggle, Hero, Services (+ ServiceCard),
-                About, Process, Portfolio (+ ProjectCard), WhyPixelSync,
-                FAQ, Contact, Footer, Logo, Button, SectionHeader, icons
-  data/         nav, services, projects (empty by design), faqs
-  hooks/        useTheme (dark default, persisted to localStorage)
-  styles/       globals.css — design tokens, buttons, cards, forms, grain
-  App.tsx       section assembly + skip link
-```
-
-## Accessibility & quality
-
-- Semantic HTML, single `<h1>`, correct heading hierarchy, labelled regions
-- Skip-to-content link, visible focus indicators, keyboard-navigable
-  navigation, mobile menu (Escape closes, focus returns to trigger)
-- Form: associated labels, `aria-invalid`, `aria-describedby` errors,
-  `role="alert"` messages, keyboard-submittable
-- `prefers-reduced-motion` respected in CSS and Framer Motion
-- WCAG 2.1 AA contrast pairs; animations use transform/opacity only
+- Replace placeholder domain references (`https://www.pixelsyncstudio.example/`) in `index.html`, `public/robots.txt`, and `public/sitemap.xml` when the final production domain is live.
+- Add real portfolio entries in `src/data/projects.ts` to populate the Work section.
